@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+chroma_db/
+database/opslens.db
+data/uploads/
