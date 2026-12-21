@@ -11,10 +11,6 @@ from embeddings.vectore_store import store_embeddings
 from llm.generator import generate_answer
 from retrieval.search import search_documents
 
-# ==================================================
-# PAGE CONFIGURATION
-# ==================================================
-
 st.set_page_config(
     page_title="OpsLens | Knowledge Assistant",
     page_icon="📄",
@@ -24,10 +20,6 @@ st.set_page_config(
 
 create_tables()
 
-
-# ==================================================
-# PROFESSIONAL STYLING (MUTED SLATE / SAGE THEME)
-# ==================================================
 
 st.markdown(
     """
@@ -311,10 +303,6 @@ hr {
 )
 
 
-# ==================================================
-# SESSION STATE INITIALIZATION
-# ==================================================
-
 if "question" not in st.session_state:
     st.session_state.question = ""
 
@@ -343,11 +331,6 @@ if "document_size" not in st.session_state:
     st.session_state.document_size = 0
 
 
-# ==================================================
-# SESSION STATE FUNCTIONS
-# ==================================================
-
-
 def reset_document_state():
     st.session_state.extracted_text = ""
     st.session_state.question = ""
@@ -367,23 +350,12 @@ def clear_everything():
     st.session_state.answer = ""
 
 
-# ==================================================
-# TEXT CLEANING
-# ==================================================
-
-
 def clean_text(raw_text):
     text = re.sub(r"\r\n?", "\n", raw_text)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
 
     return text.strip()
-
-
-# ==================================================
-# DOCUMENT TEXT EXTRACTION
-# ==================================================
-
 
 def extract_document_text(file):
     full_text = ""
@@ -413,12 +385,7 @@ def extract_document_text(file):
                 full_text += "\n"
 
     return clean_text(full_text)
-
-
-# ==================================================
-# SIDEBAR
-# ==================================================
-
+    
 with st.sidebar:
     st.markdown("## OpsLens")
     st.caption("Enterprise Knowledge Assistant")
@@ -444,11 +411,6 @@ with st.sidebar:
     st.caption("Sentence Transformers · ChromaDB")
     st.caption("SQLite · Ollama")
 
-
-# ==================================================
-# MAIN HEADER
-# ==================================================
-
 doc_ready = bool(st.session_state.extracted_text)
 status_badge = (
     '<span class="status-pill">● Document Indexed</span>'
@@ -473,10 +435,6 @@ st.markdown(
 )
 
 
-# ==================================================
-# DOCUMENT WORKSPACE
-# ==================================================
-
 st.markdown(
     """
     <div class="section-header">
@@ -489,10 +447,6 @@ st.caption("Upload and index a file before querying the knowledge base.")
 
 upload_col, details_col = st.columns([1.35, 1], gap="large")
 
-
-# --------------------------------------------------
-# DOCUMENT UPLOAD
-# --------------------------------------------------
 
 with upload_col:
     with st.container(border=True):
@@ -559,10 +513,6 @@ with upload_col:
                     st.success("Document processed successfully!")
 
 
-# --------------------------------------------------
-# DOCUMENT STATUS PANEL
-# --------------------------------------------------
-
 with details_col:
     with st.container(border=True):
         st.markdown("#### Document Status")
@@ -616,10 +566,6 @@ with details_col:
                 "Upload a PDF or DOCX file on the left to inspect format, size, and chunk counts."
             )
 
-
-# ==================================================
-# QUESTION WORKSPACE
-# ==================================================
 
 st.divider()
 
@@ -682,10 +628,6 @@ with st.container(border=True):
                 st.session_state.answer = answer
 
 
-# ==================================================
-# ANSWER DISPLAY
-# ==================================================
-
 if st.session_state.answer:
     st.divider()
 
@@ -710,11 +652,6 @@ if st.session_state.answer:
             "Clear Answer",
             on_click=clear_everything,
         )
-
-
-# ==================================================
-# FOOTER
-# ==================================================
 
 st.divider()
 
